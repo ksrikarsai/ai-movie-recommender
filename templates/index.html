@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Movie Recommender</title>
+</head>
+
+<body>
+    <h1>🎬 Movie Recommender</h1>
+    <form method="POST">
+        <input type="text" name="movie" placeholder="Enter movie name e.g. Toy Story (1995)" size="40">
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if recommendations %}
+    <h2>Results for: {{ movie_title }}</h2>
+
+    <h3>Content-Based (Genre Similarity)</h3>
+    <ul>{% for m in recommendations.content %}<li>{{ m }}</li>{% endfor %}</ul>
+
+    {% endif %}
+</body>
+
+</html>
